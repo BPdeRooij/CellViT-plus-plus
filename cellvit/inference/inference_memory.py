@@ -148,6 +148,9 @@ class CellViTInferenceMemory(CellViTInference):
                 wsi_inference_dataloader, total=len(wsi_inference_dataloader)
             )
             for batch_num, batch in enumerate(wsi_inference_dataloader):
+                if len(batch[0]) == 0:
+                    self.logger.warning("Batch %s is empty, skipping...", batch_num)
+                    continue
                 patches = batch[0].to(self.device)
                 metadata = batch[1]
                 batch_actor = batch_pooling_actors[batch_num % self.ray_actors]
